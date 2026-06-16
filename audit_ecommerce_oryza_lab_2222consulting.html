@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oryza Lab — Audit E-commerce · Acquisition · Fidélisation · 22:22 Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brun:#2C2016;--brun2:#4A3420;
+  --vert:#7A9A65;--vert-l:#EAF0E3;
+  --sable:#C09060;--sable-l:#F5EBDE;
+  --cream:#F2EEEB;--white:#FEFCF8;
+  --text:#1A1814;--muted:#6B6260;--hint:#9A9590;--border:#DED6CA;
+  --bon:#2A7A3A;--bon-l:#E4F4E8;--bon-b:#B4DDB8;
+  --warn:#8A5A10;--warn-l:#FBF0DC;--warn-b:#E8C878;
+  --crit:#8A1A1A;--crit-l:#FCECEA;--crit-b:#E8B4B4;
+  --tv:#EAF0E3;--tv-t:#2A4A1A;
+  --ts:#F5EBDE;--ts-t:#6A4010;
+  --tgray:#F0EDE8;--tgray-t:#4A4540;
+  --purple:#EDE8F5;--purple-t:#3A206A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--text);line-height:1.6;font-size:15px}
+/* HEADER */
+.ph{background:var(--brun);padding:48px 64px 36px;border-bottom:3px solid var(--sable)}
+.ph .ey{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sable);margin-bottom:12px;font-weight:400}
+.ph h1{font-size:36px;font-weight:600;color:#fff;letter-spacing:.01em;margin-bottom:8px;font-family:'Cormorant Garamond',serif}
+.ph .sub{font-size:14px;color:rgba(255,255,255,.45);margin-bottom:24px;font-weight:300}
+.hbadges{display:flex;gap:10px;flex-wrap:wrap}
+.hb{font-size:11px;padding:5px 13px;border-radius:20px;font-weight:500;letter-spacing:.04em}
+.hb-s{background:rgba(42,122,58,.25);color:#8AC890;border:1px solid rgba(42,122,58,.3)}
+.hb-t{background:rgba(192,144,96,.2);color:#D4B080;border:1px solid rgba(192,144,96,.3)}
+.hb-w{background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.15)}
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 140px)}
+.toc{background:var(--white);border-right:1px solid var(--border);padding:28px 18px;position:sticky;top:0;height:100vh;overflow-y:auto;width:210px;flex-shrink:0}
+.toc-title{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--hint);font-weight:600;margin-bottom:14px}
+.toc a{display:block;font-size:12.5px;color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:5px;margin-bottom:1px}
+.toc a:hover{background:var(--cream);color:var(--brun)}
+.toc-sl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--brun);font-weight:600;padding:3px 8px;margin:10px 0 3px}
+.main{flex:1;padding:44px 60px;max-width:900px;min-width:0}
+/* SECTIONS */
+.sec{margin-bottom:52px;scroll-margin-top:24px}
+.sec-hd{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:12px;border-bottom:1.5px solid var(--border)}
+.sec-ico{width:34px;height:34px;background:var(--brun);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.sec-title{font-size:21px;font-weight:600;color:var(--brun);letter-spacing:.01em;font-family:'Cormorant Garamond',serif}
+.sub-hd{font-size:15px;font-weight:600;color:var(--brun);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);scroll-margin-top:24px}
+strong{font-weight:600;color:var(--brun)}
+/* SCORE BADGES */
+.sbadge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap;letter-spacing:.04em}
+.sb-bon{background:var(--bon-l);color:var(--bon);border:1px solid var(--bon-b)}
+.sb-warn{background:var(--warn-l);color:var(--warn);border:1px solid var(--warn-b)}
+.sb-crit{background:var(--crit-l);color:var(--crit);border:1px solid var(--crit-b)}
+/* DASHBOARD SCORE CARDS */
+.dash-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px}
+.dash-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center}
+.dash-note{font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1;margin-bottom:6px;font-family:'Cormorant Garamond',serif}
+.dash-label{font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:400}
+.dash-cat{font-size:13px;font-weight:600;color:var(--brun);margin-bottom:4px}
+.dn-bon{color:var(--bon)}.dn-warn{color:var(--warn)}.dn-crit{color:var(--crit)}
+.dash-bar{height:5px;border-radius:3px;background:var(--border);margin-top:10px;overflow:hidden}
+.db-fill{height:100%;border-radius:3px}
+.dbf-bon{background:var(--bon)}.dbf-warn{background:var(--warn)}.dbf-crit{background:var(--crit)}
+/* AUDIT ITEMS */
+.audit-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.audit-item{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:13px 16px;display:flex;align-items:flex-start;gap:12px}
+.ai-score{flex-shrink:0;margin-top:2px}
+.ai-body{flex:1;min-width:0}
+.ai-title{font-size:13px;font-weight:600;color:var(--brun);margin-bottom:3px}
+.ai-desc{font-size:12px;color:var(--muted);line-height:1.55}
+.ai-rec{font-size:12px;color:var(--brun2);margin-top:5px;padding-top:5px;border-top:1px dashed var(--border);font-style:italic}
+/* SCORE ICONS */
+.si-bon::before{content:'✓';width:20px;height:20px;background:var(--bon-l);color:var(--bon);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.si-bon{width:20px;height:20px;background:var(--bon-l);color:var(--bon);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.si-warn{width:20px;height:20px;background:var(--warn-l);color:var(--warn);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.si-crit{width:20px;height:20px;background:var(--crit-l);color:var(--crit);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+/* CALLOUT BOXES */
+.cal{border-radius:10px;padding:14px 18px;margin-bottom:14px;font-size:13px;line-height:1.65}
+.cal-brun{background:var(--brun);color:rgba(255,255,255,.85)}.cal-brun strong{color:#A8C890}
+.cal-vert{background:var(--vert-l);border:1px solid var(--bon-b);color:var(--text)}
+.cal-sable{background:var(--sable-l);border:1px solid var(--warn-b);color:var(--warn)}
+.cal-alert{background:var(--crit-l);border:1px solid var(--crit-b);color:var(--crit)}
+.cal-info{background:var(--tv);border:1px solid #B8D4A8;color:var(--brun)}
+/* KEY INSIGHT */
+.ib{background:var(--brun);border-radius:12px;padding:22px 26px;margin-bottom:20px}
+.ib-t{font-size:12px;font-weight:500;color:var(--sable);margin-bottom:6px;letter-spacing:.06em;text-transform:uppercase}
+.ib-b{font-size:14px;color:rgba(255,255,255,.82);line-height:1.7}
+/* QUICK WIN BLOCK */
+.qw-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.qw-card{border-radius:10px;padding:14px 16px}
+.qw-bon{background:var(--bon-l);border:1px solid var(--bon-b)}
+.qw-warn{background:var(--warn-l);border:1px solid var(--warn-b)}
+.qw-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:5px}
+.qwl-bon{color:var(--bon)}.qwl-warn{color:var(--warn)}
+.qw-title{font-size:13px;font-weight:600;color:var(--brun);margin-bottom:4px}
+.qw-desc{font-size:12px;color:var(--muted);line-height:1.5}
+/* ROADMAP */
+.road-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.road-item:last-child{border-bottom:none;padding-bottom:0}
+.road-timing{width:80px;flex-shrink:0;text-align:center}
+.rt-badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px;text-align:center}
+.rt-bon{background:var(--bon-l);color:var(--bon)}.rt-warn{background:var(--warn-l);color:var(--warn)}.rt-crit{background:var(--crit-l);color:var(--crit)}
+.rt-muted{background:var(--tgray);color:var(--muted)}
+.road-body{flex:1;min-width:0}
+.rb-title{font-size:13px;font-weight:600;color:var(--brun);margin-bottom:3px}
+.rb-desc{font-size:12px;color:var(--muted);line-height:1.55}
+.rb-kpi{font-size:11px;font-weight:500;color:var(--vert);margin-top:4px}
+/* KPI TABLE */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.kv{font-size:22px;font-weight:600;color:var(--brun);letter-spacing:-.01em;line-height:1.2;margin-bottom:4px;font-family:'Cormorant Garamond',serif}
+.kv-target{font-size:13px;font-weight:500;color:var(--vert);display:block;margin-bottom:2px}
+.kl{font-size:12px;color:var(--muted);line-height:1.4}
+.kpi-s{border-left:3px solid var(--vert)}.kpi-w{border-left:3px solid var(--sable)}.kpi-c{border-left:3px solid var(--crit)}
+/* MISC */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px}
+.tbl th{background:var(--brun);color:rgba(255,255,255,.85);padding:9px 13px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.tbl td{padding:9px 13px;border-bottom:1px solid var(--border);line-height:1.5;vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:#F5F0EA}
+.tbl td:first-child{font-weight:500;color:var(--brun)}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:2px 9px;border-radius:20px;margin:2px 2px 2px 0}
+.tb{background:var(--tv);color:var(--tv-t)}.ta{background:var(--ts);color:var(--ts-t)}
+.tbon{background:var(--bon-l);color:var(--bon)}.twarn{background:var(--warn-l);color:var(--warn)}.tcrit{background:var(--crit-l);color:var(--crit)}.tgr{background:var(--tgray);color:var(--tgray-t)}
+.eb{background:var(--white);border-left:4px solid var(--brun);border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:10px;border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.et{font-size:13px;font-weight:600;color:var(--brun);margin-bottom:5px}
+.ebdy{font-size:13px;color:var(--muted);line-height:1.6}
+.eb-warn{border-left-color:var(--warn)}.et-warn{color:var(--warn)}
+.eb-crit{border-left-color:var(--crit)}.et-crit{color:var(--crit)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* POINTS TABLE */
+.pts-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--border)}
+.pts-row:last-child{border-bottom:none}
+.pts-action{font-size:13px;color:var(--text)}
+.pts-val{font-size:13px;font-weight:600;color:var(--brun);font-family:'Cormorant Garamond',serif}
+/* PRIORITY MATRIX */
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.mat-cell{border-radius:10px;padding:14px 16px;min-height:120px}
+.mat-hh{background:var(--bon-l);border:1px solid var(--bon-b)}
+.mat-hl{background:var(--vert-l);border:1px solid #C8E0B8}
+.mat-lh{background:var(--warn-l);border:1px solid var(--warn-b)}
+.mat-ll{background:var(--tgray);border:1px solid var(--border)}
+.mat-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.mat-label.bon{color:var(--bon)}.mat-label.warn{color:var(--warn)}.mat-label.muted{color:var(--muted)}.mat-label.vert{color:var(--vert)}
+.mat-items{list-style:none;padding:0}
+.mat-items li{font-size:12px;color:var(--brun);padding:3px 0 3px 14px;position:relative;line-height:1.5;border-bottom:1px solid rgba(0,0,0,.04)}
+.mat-items li:last-child{border-bottom:none}
+.mat-items li::before{content:'→';position:absolute;left:0;color:var(--vert);font-size:10px;font-weight:700}
+@media(max-width:900px){.layout{flex-direction:column}.toc{display:none}.main{padding:28px 20px}.ph{padding:28px 20px 20px}.dash-grid,.g2,.qw-grid,.matrix{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="ph">
+  <div class="ey">Audit stratégique · 22:22 Consulting pour Oryza Lab</div>
+  <h1>Audit E-commerce · Acquisition · Fidélisation</h1>
+  <div class="sub">Diagnostic complet · Axes d'amélioration · Plan d'action priorisé · Roadmap 90 jours</div>
+  <div class="hbadges">
+    <span class="hb hb-s">E-commerce</span><span class="hb hb-s">Acquisition</span><span class="hb hb-s">Fidélisation CRM</span><span class="hb hb-t">Plan d'action</span><span class="hb hb-t">Roadmap 90 jours</span><span class="hb hb-w">Shopify · Klaviyo</span><span class="hb hb-w">META · SEO</span>
+  </div>
+</div>
+
+<div class="layout">
+<nav class="toc">
+  <div class="toc-title">Sommaire</div>
+  <div class="toc-sl">📊 Vue d'ensemble</div>
+  <a href="#dashboard">Scores par domaine</a>
+  <a href="#synthese">Note globale &amp; enjeux</a>
+  <div class="toc-sl">🛒 E-commerce &amp; UX</div>
+  <a href="#architecture">Architecture &amp; navigation</a>
+  <a href="#pdp">Pages produits</a>
+  <a href="#checkout">Panier &amp; checkout</a>
+  <a href="#mobile">Mobile &amp; performance</a>
+  <div class="toc-sl">📣 Acquisition</div>
+  <a href="#seo">SEO &amp; contenu</a>
+  <a href="#social">Social &amp; communauté</a>
+  <a href="#paid">Paid &amp; influence</a>
+  <a href="#retail">Distribution &amp; retail</a>
+  <div class="toc-sl">💌 Fidélisation</div>
+  <a href="#tribe">Oryza Tribe</a>
+  <a href="#email-crm">Email &amp; CRM</a>
+  <a href="#boutique-crm">Boutique-Spa &amp; CRM</a>
+  <a href="#ltv">LTV &amp; récurrence</a>
+  <div class="toc-sl">🗺 Plan d'action</div>
+  <a href="#matrix">Matrice priorisation</a>
+  <a href="#roadmap">Roadmap 90 jours</a>
+  <a href="#kpis">KPIs à suivre</a>
+</nav>
+<main class="main">
+
+<!-- DASHBOARD -->
+<section class="sec" id="dashboard">
+  <div class="sec-hd"><div class="sec-ico">📊</div><h2 class="sec-title">Vue d'ensemble — Scores par domaine</h2></div>
+
+  <div class="dash-grid">
+    <div class="dash-card">
+      <div class="dash-cat">E-commerce &amp; UX</div>
+      <div class="dash-note dn-warn">6,5<span style="font-size:22px;color:var(--muted)">/10</span></div>
+      <div class="dash-label">Parcours guidé fort · Conversion à structurer</div>
+      <span class="sbadge sb-warn">À renforcer</span>
+      <div class="dash-bar"><div class="db-fill dbf-warn" style="width:65%"></div></div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-cat">Acquisition</div>
+      <div class="dash-note dn-crit">5,5<span style="font-size:22px;color:var(--muted)">/10</span></div>
+      <div class="dash-label">Retail &amp; PR solides · Digital à développer</div>
+      <span class="sbadge sb-crit">Priorité</span>
+      <div class="dash-bar"><div class="db-fill dbf-crit" style="width:55%"></div></div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-cat">Fidélisation</div>
+      <div class="dash-note dn-crit">5,0<span style="font-size:22px;color:var(--muted)">/10</span></div>
+      <div class="dash-label">Programme Tribe · LTV &amp; CRM à structurer</div>
+      <span class="sbadge sb-crit">Priorité</span>
+      <div class="dash-bar"><div class="db-fill dbf-crit" style="width:50%"></div></div>
+    </div>
+  </div>
+
+  <div id="synthese" style="scroll-margin-top:24px">
+    <div class="ib"><div class="ib-t">Diagnostic global</div>
+      <div class="ib-b">Oryza Lab a les <strong style="color:#B8D8A8">fondations d'une marque premium désirable</strong> — concept fort (Rizothérapie), produits prouvés (Yuka 100/100), storytelling différenciant (Comporta), présence retail (Nocibé) et touchpoint physique unique (boutique-spa Paris). <br><br>L'enjeu prioritaire est maintenant de <strong style="color:#D4B080">transformer cette notoriété naissante en base clients récurrente et en revenue prévisible</strong>. Les trois leviers sous-exploités : l'email CRM post-achat, le paid acquisition structuré, et le modèle de récurrence (abonnement ou re-purchase automatisé). Ce sont des opportunités de croissance directe, atteignables à 60–90 jours.</div>
+    </div>
+
+    <div class="g2">
+      <div class="eb"><div class="et">✅ Forces à consolider</div><div class="ebdy">Diagnostic peau gratuit · Pages Rituels par préoccupation · Avis clients intégrés (100–300/produit) · Programme Tribe avec parrainage · Boutique-Spa Paris (expérience mémorable) · Cartes cadeaux produits + spa · Nocibé (distribution nationale)</div></div>
+      <div class="eb eb-crit"><div class="et et-crit">🔴 Lacunes à traiter en priorité</div><div class="ebdy">Aucun modèle d'abonnement récurrent · Flows email post-achat probablement basiques · TikTok absent · Paid META non structuré · SEO catégories sous-exploité · Cross-sell en PDP faible · Seuil 3x sans frais incohérent selon les pages</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- E-COMMERCE -->
+<section class="sec" id="ecommerce">
+  <div class="sec-hd"><div class="sec-ico">🛒</div><h2 class="sec-title">E-commerce &amp; UX</h2></div>
+
+  <div id="architecture" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">Architecture &amp; navigation</div>
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Diagnostic peau gratuit — convertisseur unique <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">L'outil de diagnostic est un différenciateur CRO majeur pour une marque skincare. Il réduit la friction de choix, génère des emails qualifiés et oriente naturellement vers un rituel complet (panier moyen plus élevé). Rare sur le segment premium clean en France.</div><div class="ai-rec">→ Optimiser la capture email post-diagnostic et déclencher un flow Klaviyo dédié avec recommandations produits personnalisées.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">6 Rituels par préoccupation cutanée <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">L'architecture "par préoccupation" (taches, sécheresse, éclat, imperfections, âge, premières rides) est optimale pour une marque multi-produits. Elle réduit l'anxiété de choix, structure le cross-sell naturellement et améliore le taux de conversion de pages catégories.</div><div class="ai-rec">→ Relier les Rituels aux Diagnostics et aux flows email correspondants. Chaque rituel devrait avoir un CTA email "Je veux ce rituel" qui déclenche une séquence de 3 emails.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Arborescence produit — simplification mobile nécessaire <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">La navigation principale cumule 8 catégories + 7 préoccupations + 4 sélections (best-sellers, nouveautés, rituels, formats voyage). En mobile, cette richesse peut devenir une friction. L'utilisateur moyen scanne 3 entrées de menu maximum.</div><div class="ai-rec">→ Sur mobile : réduire le menu à 3 entrées principales (Produits / Rituels / Diagnostic) avec sous-menu simplifié. Tester la version simplifiée via A/B Shopify.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Cross-sell Produit → Rituel insuffisamment exploité <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Chaque page produit devrait proposer le Rituel auquel il appartient (et les produits complémentaires du rituel). Actuellement, le cross-sell "vous aimerez aussi" semble limité et non structuré par préoccupation.</div><div class="ai-rec">→ Installer un bloc "Ce produit fait partie du Rituel [X]" sur chaque PDP avec les 2–3 produits complémentaires du rituel et le prix du bundle vs achat séparé.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pdp" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">Pages produits (PDP)</div>
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Volume d'avis clients élevé <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">Les produits best-sellers affichent des volumes d'avis significatifs (Crème Essentielle 297 avis, Peeling Perfecteur 286, Sérum Fondamental 271, Huile Démaquillante 211). C'est une preuve sociale forte, surtout pour les 1ères visiteuses.</div><div class="ai-rec">→ Mettre les avis "top" (peaux sensibles, avant/après taches) en avant sur les PDPs via des avis épinglés. Segmenter les avis par type de peau.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Descriptions actifs détaillées et scientifiques <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">Les descriptions produits nomment les actifs, leur origine et leur mécanisme d'action (gamma-oryzanol, bakuchiol, peptides de riz, niacinamide…). C'est rare sur le marché et correspond exactement aux attentes des P1 et P4.</div><div class="ai-rec">→ Ajouter systématiquement la concentration (ou mention "dosé à la concentration recommandée") pour maximiser la différenciation vs les concurrents.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Score Yuka 100/100 — trop peu mis en valeur <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Le score Yuka 100/100 est un différenciateur massif à l'ère du scan de produits (52M d'utilisateurs en France). Actuellement mentionné dans les descriptions mais pas assez visible en "above the fold" sur les PDPs.</div><div class="ai-rec">→ Créer un badge visuel "Yuka 100/100 ★" affiché en haut de chaque PDP concerné, à côté du prix. En A/B test : badge vs sans badge — impact attendu sur CVR +5 à +15%.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">UGC vidéo intégré en page — absent ou insuffisant <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Les UGC vidéo (routines, textures, témoignages spontanés) sont parmi les meilleurs convertisseurs en skincare DTC. Leur intégration directe sur les PDPs (via Loox, Okendo ou Judge.me) peut augmenter le CVR de 15 à 30%.</div><div class="ai-rec">→ Collecter et intégrer 2–3 vidéos UGC par produit phare. Source : campagne email post-achat J+30 avec incitation (250 pts Tribe pour une vidéo partagée).</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-crit">✗</div></div>
+        <div class="ai-body"><div class="ai-title">Ruptures de stock visibles — impact CX et SEO <span class="sbadge sb-crit" style="font-size:10px;margin-left:8px">Priorité</span></div><div class="ai-desc">Des produits affichés "épuisés" sur la page best-sellers (ex. Crème Essentielle "Épuisé" visible) créent une friction forte et signalent une potentielle désorganisation de la supply chain. En SEO, les pages en rupture perdent leur ranking si mal gérées.</div><div class="ai-rec">→ Activer les alertes "Me prévenir" (back-in-stock email) sur toutes les ruptures + cadence de communication proactive à la base email lors du réassort.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="checkout" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">Panier &amp; checkout</div>
+
+    <div class="cal cal-alert" style="margin-bottom:16px"><strong>🔴 Point d'attention détecté — incohérence seuil 3x sans frais :</strong> deux seuils différents relevés selon les pages — "3x sans frais à partir de 80€" sur les PDPs et "Paiement en 3 fois sans frais dès 150€" sur la bannière homepage. Cette incohérence génère de la confusion à l'achat et peut casser la confiance. <strong>À corriger immédiatement.</strong></div>
+
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Livraison gratuite dès 70 € — seuil bien positionné <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">Le seuil de livraison gratuite à 70€ est cohérent avec un panier moyen autour de 55–80 € (1–2 produits). Il encourage naturellement un 2ème produit sans paraître agressif. La barre de progression vers la livraison gratuite dans le panier est un levier AOV efficace si bien implémentée.</div><div class="ai-rec">→ Vérifier que la barre de progression "X€ de plus pour la livraison gratuite" est bien active dans le panier Shopify. C'est le levier AOV n°1 avant tout autre.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Cartes cadeaux produits + Spa — bon levier cadeau <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">La double offre de cartes cadeaux (produits 50–150€ et Spa 30–90 min à 69–159€) est un levier cadeau premium rare en DTC skincare. Elle capture un segment d'acheteurs en mode "offrir" qui n'auraient pas acheté pour eux-mêmes.</div><div class="ai-rec">→ Booster la visibilité des cartes cadeaux en périodes clés (Noël, Fête des Mères, Fête des Pères, Saint-Valentin) via bannière homepage + email dédié à la base clients J-14 de chaque événement.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-crit">✗</div></div>
+        <div class="ai-body"><div class="ai-title">Upsell au panier / checkout — non détecté <span class="sbadge sb-crit" style="font-size:10px;margin-left:8px">Priorité</span></div><div class="ai-desc">L'absence d'upsell structuré au moment du checkout est une lacune significative. En skincare DTC, proposer le produit complémentaire du rituel (ex. "Vous avez le Peeling Perfecteur ? Ajoutez le Sérum Fondamental à -10%") peut augmenter l'AOV de 20 à 35%.</div><div class="ai-rec">→ Activer un upsell en slide-in panier (via ReConvert ou Shopify native) : "Complétez votre rituel" avec le produit complémentaire le plus cohérent, à prix plein ou avec incentive (pts Tribe).</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-crit">✗</div></div>
+        <div class="ai-body"><div class="ai-title">Abonnement récurrent (Subscribe &amp; Save) — absent <span class="sbadge sb-crit" style="font-size:10px;margin-left:8px">Priorité critique</span></div><div class="ai-desc">L'absence de modèle d'abonnement est la plus grande opportunité manquée pour une marque de skincare à usage quotidien. Le Peeling Perfecteur, le Sérum Fondamental et la Crème Essentielle ont des cycles de réachat naturels de 45 à 90 jours. Un abonnement à -10% stabilise le revenue et réduit massivement le CAC.</div><div class="ai-rec">→ Activer Shopify Subscriptions (natif) ou Seal Subscriptions sur les 3 best-sellers. Proposition : -10% sur la première livraison abonnement. Objectif : 5–10% des clients en abonnement dans les 6 premiers mois.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Exit intent / relance panier abandonné <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Le taux d'abandon de panier en skincare DTC est de 70–80%. Sans pop-up exit intent ni flow email de relance structuré, cette masse de prospects chauds est perdue. C'est un levier direct sur le CA à coût quasi nul.</div><div class="ai-rec">→ Activer : (1) Pop-up exit intent avec offre -10% sur la 1ère commande ou rappel "Votre rituel vous attend". (2) Flow Klaviyo Abandoned Cart : J+1h, J+24h, J+72h avec témoignage client peau sensible en J+24h.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">Mobile &amp; performance technique</div>
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Shopify — plateforme robuste et scalable <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">Shopify assure une base technique solide (hébergement, sécurité, paiement, gestion stock). L'intégration native avec Klaviyo, les apps de fidélité et les connecteurs META/GA4 est un atout. La plateforme est bien dimensionnée pour le volume actuel d'Oryza Lab.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Performance mobile — vitesse de chargement à optimiser <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Les images produit (packshots haute résolution, lifestyle photos) sont souvent les premières responsables d'un LCP (Largest Contentful Paint) trop long en mobile. Au-delà de 3s de chargement, 40% des utilisateurs abandonnent la page.</div><div class="ai-rec">→ Auditer le Core Web Vitals via Google Search Console. Convertir toutes les images en WebP, activer le lazy loading, réduire les apps Shopify inutilisées (chaque app ajoute du JS au chargement).</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">UX Diagnostic en mobile — formulaire à tester <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Le diagnostic peau ("Décodez votre peau en 3 minutes") est un convertisseur central mais son UX en mobile (formulaire multi-étapes) doit être testé. Un formulaire trop long ou difficile à compléter sur téléphone génère un taux d'abandon élevé et réduit l'efficacité de l'outil.</div><div class="ai-rec">→ Analyser le taux de complétion du Diagnostic via Hotjar ou Microsoft Clarity. Objectif : taux de complétion &gt; 60%. En-dessous, revoir le nombre d'étapes ou la logique de progression.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACQUISITION -->
+<section class="sec" id="acquisition">
+  <div class="sec-hd"><div class="sec-ico">📣</div><h2 class="sec-title">Acquisition</h2></div>
+
+  <div id="seo" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">SEO &amp; contenu organique</div>
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Blog "Journal Beauté" — actif et thématiquement cohérent <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">La présence d'un blog éditorial est un atout SEO long-terme pour les marques DTC. Les contenus sur les actifs (bakuchiol, gamma-oryzanol, niacinamide) et les préoccupations cutanées captent un trafic de recherche à forte intention d'achat.</div><div class="ai-rec">→ Structurer le contenu en clusters : 1 pillar page par préoccupation (ex. "Comment atténuer les taches pigmentaires") + 4–6 articles satellites reliés avec liens internes vers les PDPs et Rituels correspondants.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Pages Rituels — base SEO forte mais sous-optimisée <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Les 6 pages Rituels (taches, sécheresse, éclat, imperfections, signes de l'âge, premières rides) sont des actifs SEO longue traîne potentiellement très performants. Elles correspondent exactement aux requêtes de recherche des personas 3, 4 et 5.</div><div class="ai-rec">→ Optimiser chaque page Rituel : balise title + H1 avec mot-clé primaire (ex. "Routine soin taches pigmentaires naturelle"), meta description avec CTA, FAQ en bas de page (rich snippets), au moins 600 mots de contenu éditorial.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-crit">✗</div></div>
+        <div class="ai-body"><div class="ai-title">Mots-clés catégoriels à fort potentiel — non capturés <span class="sbadge sb-crit" style="font-size:10px;margin-left:8px">Priorité</span></div><div class="ai-desc">Des keywords à volume croissant et faible concurrence sont disponibles sur le segment riz/clean : "soin visage riz", "bakuchiol France", "peeling enzymatique naturel", "huile visage sans huile essentielle", "crème hydratante 0 allergène". Oryza Lab est idéalement positionnée pour les capter mais n'apparaît probablement pas en page 1 sur ces requêtes.</div><div class="ai-rec">→ Commanditer un audit SEO Semrush / Ahrefs avec keyword gap vs Typology et Jowaé. Prioriser 5–8 mots-clés à fort potentiel et créer ou optimiser les pages cibles correspondantes (rituels ou blog).</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">SEO technique — maillage interne et vitesse à auditer <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Un bon maillage interne (liens croisés entre blog, rituels et PDPs) est la méthode la plus rapide pour améliorer l'autorité des pages produits sans créer de contenu supplémentaire.</div><div class="ai-rec">→ Chaque article de blog doit linker vers minimum 2 PDPs et 1 page Rituel. Chaque PDP doit linker vers son Rituel et 2 articles de blog connexes. À faire en 1 session de travail.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="social" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">Social media &amp; communauté</div>
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Instagram 32K — communauté engagée mais sous-dimensionnée <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">32K abonnés @oryzalabskincare est un volume faible comparé aux concurrents directs (Typology 200K+, Aime Skincare 150K+). L'enjeu n'est pas la vanité metric mais la taille de l'audience utilisable pour le retargeting META et les Lookalike audiences.</div><div class="ai-rec">→ Objectif : atteindre 50K en 6 mois via 3 leviers combinés : (1) contenu pédagogique régulier (2×/sem) sur les actifs riz, (2) UGC clients incités via Tribe, (3) partenariats micro-influenceurs spécialistes skincare.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-crit">✗</div></div>
+        <div class="ai-body"><div class="ai-title">TikTok — absent ou non structuré <span class="sbadge sb-crit" style="font-size:10px;margin-left:8px">Priorité</span></div><div class="ai-desc">TikTok est le canal d'acquisition organique n°1 pour les marques skincare en 2025. Le format "pédagogie actif en 30s" (bakuchiol vs rétinol, pourquoi 0 huile essentielle, le riz en cosmétique) est exactement ce qui performe. Tatcha, Herbivore et des centaines de marques DTC skincare ont scalé via TikTok. L'absence d'Oryza Lab est une fenêtre d'opportunité qui se referme.</div><div class="ai-rec">→ Créer un compte TikTok @oryzalabskincare. Plan de lancement : 3 vidéos/semaine pendant 8 semaines — Semaine 1–2 : histoire Comporta, Semaine 3–4 : pédagogie actifs, Semaine 5–8 : routines + UGC. Mesurer : vues, followers, trafic site depuis TikTok.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Stratégie UGC — à structurer <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Oryza Lab dispose d'un vivier clients satisfaits (300+ avis par produit) mais l'UGC vidéo reste sous-collecté. Les UGC de clientèles peaux sensibles ou anti-taches sont parmi les contenus les plus performants en paid et organic.</div><div class="ai-rec">→ Créer un programme UGC : email J+30 post-achat invitant à partager une vidéo avec #oryzatribe — 500 points Tribe offerts. Republier les meilleurs UGC sur Instagram et TikTok avec mention.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="paid" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">Paid &amp; influence</div>
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Paid META — investissement apparent faible <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À structurer</span></div><div class="ai-desc">L'absence de traces publicitaires META structurées (pas de mention dans les sources publiques, bibliothèque de publicités à vérifier) suggère un investissement paid limité ou non optimisé. Pour une marque DTC à ce stade, la combinaison organique + paid structuré est indispensable pour scaler.</div><div class="ai-rec">→ Démarrer avec 500–1 000€/mois sur META en test. Priorité : 2 créatifs TOFU (Marianne face caméra + B-roll Comporta) × 2 audiences (intérêts clean beauty + Lookalike email). Mesurer ROAS à J+14.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Karine Le Marchand — placement PR exceptionnel <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">La mention de Karine Le Marchand utilisant Oryza Lab dans sa routine skincare est un placement médiatique de premier plan (audience TV + magazine féminin). Ce type de validation d'une personnalité publique de confiance impacte significativement la notoriété et la conversion.</div><div class="ai-rec">→ Transformer ce placement en asset paid : créer une version "Comme vue par Karine Le Marchand" pour les campagnes retargeting et les META ads BOFU. Obtenir une autorisation d'utilisation si ce n'est pas encore fait.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Micro-influenceurs skincare — potentiel sous-exploité <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Les micro-influenceurs spécialisés skincare (5K–50K abonnés, taux d'engagement 3–8%) sur les thèmes "peaux sensibles", "clean beauty", "ingrédients INCI" génèrent un CPA plus bas que la plupart des formats paid pour une marque à ce stade.</div><div class="ai-rec">→ Identifier 10–15 micro-influenceurs spécialisés (peaux sensibles, clean beauty, Comporta/slow living). Envoyer des coffrets rituels avec brief simple : partager une routine honnête. No script = plus de crédibilité.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Presse féminine premium — présence établie <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">Les mentions dans Elle, Marie Claire, Figaro Madame, Grazia constituent une caution éditoriale forte qui facilite la conversion et la confiance — en particulier pour les personas P5 et P6 (femme mature éclat, amatrice de voyage).</div><div class="ai-rec">→ Centraliser tous les placements presse en page "Oryza Lab dans la presse" sur le site + utiliser les logos médias en footer et sur les PDPs comme social proof complémentaire aux avis clients.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="retail" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">Distribution &amp; retail</div>
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Nocibé — distribution nationale stratégique <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">La présence chez Nocibé (400+ points de vente en France) assure une exposition physique massive et crédibilise la marque auprès des consommatrices qui ne commandent pas encore en DTC. C'est un levier d'awareness non négligeable.</div><div class="ai-rec">→ S'assurer que les sellout Nocibé alimentent la base de données CRM (offre QR code vers Diagnostic peau en point de vente). Proposer un insert packaging avec code de bienvenue Oryza Tribe dans chaque achat Nocibé.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Boutique-Spa Paris 16ème — point de vente différenciant <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">La boutique-spa avec Rizothérapeutes est un actif unique dans l'univers de la clean beauty française. L'expérience immersive crée une fidélisation émotionnelle très forte et génère un bouche-à-oreille naturel.</div><div class="ai-rec">→ Intégrer la boutique dans le parcours CRM digital : tout client ayant réservé un soin doit entrer dans un flow email dédié ("Après votre rituel Oryza Lab") avec des recommandations produits post-soin à reconstituer.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Sephora / Galeries Lafayette / BHV — absent des circuits premium <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À envisager</span></div><div class="ai-desc">Le positionnement premium d'Oryza Lab (packaging verre, 42–67€, boutique-spa Paris 16ème) est cohérent avec une distribution Sephora ou Galeries Lafayette. Ces circuits multiplient l'exposition et légitiment la marque auprès des personas P5 et P6 (femme mûre, amatrice de prestige).</div><div class="ai-rec">→ Identifier et approcher l'acheteur beauté Sephora France et Galeries Lafayette Haussmann. Priorité après avoir stabilisé la supply chain (éviter les ruptures de stock en entrant en distribution sélective).</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIDÉLISATION -->
+<section class="sec" id="fidelisation">
+  <div class="sec-hd"><div class="sec-ico">💌</div><h2 class="sec-title">Fidélisation</h2></div>
+
+  <div id="tribe" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">Programme Oryza Tribe</div>
+
+    <div class="cal cal-info" style="margin-bottom:16px">Le programme Oryza Tribe (rebaptisé Oryza Privilèges sur certaines pages) dispose d'une mécanique points multi-actions bien pensée. Il est cependant mono-niveau et sans animation suffisante pour créer un sentiment de progression et de statut chez les clients les plus fidèles.</div>
+
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px">
+      <div style="font-size:13px;font-weight:600;color:var(--brun);margin-bottom:10px">Mécanique actuelle — Points Tribe</div>
+      <div class="pts-row"><div class="pts-action">Achat</div><div class="pts-val">5 points / € dépensé</div></div>
+      <div class="pts-row"><div class="pts-action">Création de compte</div><div class="pts-val">200 points</div></div>
+      <div class="pts-row"><div class="pts-action">Inscription newsletter</div><div class="pts-val">100 points</div></div>
+      <div class="pts-row"><div class="pts-action">Suivre sur Instagram</div><div class="pts-val">100 points</div></div>
+      <div class="pts-row"><div class="pts-action">Liker sur Facebook</div><div class="pts-val">50 points</div></div>
+      <div class="pts-row"><div class="pts-action">Rédiger un avis produit</div><div class="pts-val">250 points</div></div>
+      <div class="pts-row"><div class="pts-action">Parrainage (ami commande ≥ 40 €)</div><div class="pts-val">1 000 points = 10 €</div></div>
+      <div class="pts-row"><div class="pts-action">Seuil de récompense minimum</div><div class="pts-val">500 points = ~5 €</div></div>
+      <div class="pts-row" style="border-bottom:none"><div class="pts-action">Offre parrainage ami</div><div class="pts-val">-15 % sur 1ère commande</div></div>
+    </div>
+
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Parrainage — mécanique bien calibrée <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">Le parrainage (ami reçoit -15%, parrain gagne 1 000pts = 10€) est bien calibré. L'offre de bienvenue pour le filleul (-15%) est suffisamment attractive. C'est un canal d'acquisition à coût très faible si bien animé.</div><div class="ai-rec">→ Créer une campagne email dédiée "Offrez -15% à un ami" 2×/an (janvier, juin) avec CTA direct vers le dashboard parrainage du compte client.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Points pour avis (250 pts) — incitation équilibrée <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">Récompenser les avis est une des méthodes les plus efficaces pour augmenter le volume de social proof sur les PDPs. 250 points = 2,50€ de valeur perçue, c'est une incitation raisonnable sans dénaturer la crédibilité des avis.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-crit">✗</div></div>
+        <div class="ai-body"><div class="ai-title">Programme mono-niveau — absence de progression et de statut <span class="sbadge sb-crit" style="font-size:10px;margin-left:8px">Priorité</span></div><div class="ai-desc">Un programme de fidélité sans niveaux (Bronze / Argent / Or ou équivalent) ne crée pas de sentiment de progression ni d'appartenance à un cercle privilégié. Les clients les plus fidèles (qui achètent 3×/an) ne se distinguent pas des nouveaux entrants — c'est une perte d'opportunité de rétention et de sentiment d'exclusivité.</div><div class="ai-rec">→ Créer 3 niveaux : Découverte (0–999 pts) / Membre Oryza (1 000–4 999 pts) / Rizothérapeute (5 000+ pts). Le niveau Rizothérapeute devrait inclure : accès prioritaire nouveautés, invitation événements boutique, 15% de remise permanente.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Animation du programme — sous-développée <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Un programme de points sans animation régulière (challenges, points bonus saisonniers, rappels de solde) génère une stagnation des points et un taux de rédemption faible. Un taux de rédemption bas indique que les clients ne se souviennent pas qu'ils ont des points.</div><div class="ai-rec">→ Programmer 4 animations/an : "Points x2 ce weekend" · "Challenge Été Comporta : +200 pts pour un avis en juillet" · Email mensuel de solde de points · Rappel "Vos points expirent dans 30 jours" si expiration.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="email-crm" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">Email &amp; CRM (Klaviyo)</div>
+
+    <div class="cal cal-brun" style="margin-bottom:16px"><strong>Note :</strong> les flows email suivants sont recommandés sur la base de l'audit du site et des standards DTC skincare. L'état réel des flows Klaviyo n'est visible qu'en accès back-office. Cette section donne les recommandations par rapport aux benchmarks du secteur.</div>
+
+    <table class="tbl">
+      <tr><th>Flow</th><th>Statut estimé</th><th>Impact</th><th>Action recommandée</th></tr>
+      <tr><td>Bienvenue newsletter</td><td><span class="sbadge sb-warn">Probablement basique</span></td><td>Élevé</td><td>Séquence 3 emails : J0 (offre -15%) · J+3 (histoire Comporta + actifs riz) · J+7 (Diagnostic peau CTA)</td></tr>
+      <tr><td>Post-achat éducatif</td><td><span class="sbadge sb-crit">Probablement absent</span></td><td>Critique</td><td>J+2 (conseils d'utilisation produit acheté) · J+7 (actif explicatif) · J+14 (demande d'avis = +250 pts Tribe)</td></tr>
+      <tr><td>Panier abandonné</td><td><span class="sbadge sb-warn">À vérifier</span></td><td>Élevé</td><td>J+1h (rappel soft) · J+24h (témoignage peau sensible) · J+72h (offre -10% one-time)</td></tr>
+      <tr><td>Re-purchase</td><td><span class="sbadge sb-crit">Absent</span></td><td>Critique</td><td>Email J+45 après achat Peeling/Sérum (cycle épuisement estimé). Objet : "Il est temps de recharger votre [produit]"</td></tr>
+      <tr><td>Post-Diagnostic</td><td><span class="sbadge sb-crit">Absent</span></td><td>Élevé</td><td>Séquence 4 emails : résultats Diagnostic → produits recommandés → éducation actifs → offre rituel complet</td></tr>
+      <tr><td>Winback inactifs</td><td><span class="sbadge sb-crit">Absent</span></td><td>Moyen</td><td>J+90 sans achat : "Votre peau nous manque" + offre points Tribe bonus + recall du dernier produit acheté</td></tr>
+      <tr><td>Post-soin boutique</td><td><span class="sbadge sb-crit">Absent</span></td><td>Élevé</td><td>Email J+2 après RDV spa : résumé du soin + produits utilisés + offre pour les reconstituer à -10%</td></tr>
+    </table>
+
+    <div class="eb eb-crit">
+      <div class="et et-crit">🔴 Priorité n°1 : Flow re-purchase à activer immédiatement</div>
+      <div class="ebdy">En skincare quotidien, la majorité des produits s'épuisent en 45–90 jours. Sans email de relance au bon moment, le client rachète soit chez un concurrent qui l'a relancé, soit ne rachète pas du tout. Un flow re-purchase bien calibré génère typiquement 15–25% de CA supplémentaire sur la base clients existante, sans acquisition.</div>
+    </div>
+  </div>
+
+  <div id="boutique-crm" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">Boutique-Spa Paris 16ème — outil CRM sous-exploité</div>
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-bon">✓</div></div>
+        <div class="ai-body"><div class="ai-title">Cartes cadeaux Spa (69–159€) — levier premium fort <span class="sbadge sb-bon" style="font-size:10px;margin-left:8px">Solide</span></div><div class="ai-desc">Les e-cartes cadeaux Spa sont une offre premium unique sur le marché DTC skincare français. Elles créent une première expérience physique pour des clients qui n'auraient pas pris RDV spontanément, et génèrent une fidélisation forte post-soin.</div><div class="ai-rec">→ Push fort en périodes cadeaux (Noël, Fête des Mères) : email dédié + bannière homepage. Créer un bundle "Coffret + E-carte Spa" pour cadeaux premium 100–200€.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-crit">✗</div></div>
+        <div class="ai-body"><div class="ai-title">Connexion CRM boutique ↔ digital — non exploitée <span class="sbadge sb-crit" style="font-size:10px;margin-left:8px">Priorité</span></div><div class="ai-desc">Chaque client qui entre en boutique ou réserve un soin est un lead qualifié de haute valeur. Si ces contacts ne sont pas intégrés dans le CRM Klaviyo avec le bon tagging (soin réalisé, produits utilisés), la relation s'arrête à la sortie de la boutique.</div><div class="ai-rec">→ Configurer un flow Klaviyo "Post-soin boutique" : capture email obligatoire à la réservation spa → tag "client spa" → séquence 3 emails post-RDV → invitation à rejoindre Oryza Tribe avec bonus 500 pts.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-crit">✗</div></div>
+        <div class="ai-body"><div class="ai-title">Capture email en point de vente Nocibé — absente <span class="sbadge sb-crit" style="font-size:10px;margin-left:8px">Priorité</span></div><div class="ai-desc">Un client qui achète Oryza Lab chez Nocibé est invisible pour le CRM de la marque. Sans mécanisme de capture (QR code packaging, insert carte de bienvenue, code promo tracé), la marque ne peut pas le ré-engager en DTC ni l'inviter dans le programme Tribe.</div><div class="ai-rec">→ Insérer dans tout packaging Nocibé : carte "Rejoignez l'Oryza Tribe — +200 points offerts à l'inscription sur oryzalab.com/tribe" avec QR code tracé (UTM source=nocibé). Mesurer taux de conversion de l'insert.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ltv" style="scroll-margin-top:24px;margin-bottom:24px">
+    <div class="sub-hd">LTV &amp; modèle de récurrence</div>
+    <div class="audit-list">
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-crit">✗</div></div>
+        <div class="ai-body"><div class="ai-title">Modèle d'abonnement récurrent — absent <span class="sbadge sb-crit" style="font-size:10px;margin-left:8px">Lacune critique</span></div><div class="ai-desc">La Crème Essentielle, le Sérum Fondamental et le Peeling Perfecteur s'épuisent en 45–75 jours. Ce sont des produits à réachat certain pour les clients satisfaits. Un abonnement mensuel ou bi-mensuel à -10% stabilise le revenue, réduit le CAC (pas besoin de réacquérir le client), et améliore la LTV × 2 à 3.</div><div class="ai-rec">→ Activer Shopify Subscriptions (natif, gratuit) ou Seal Subscriptions sur : Crème Essentielle · Peeling Perfecteur · Sérum Fondamental. Fréquences : toutes les 6 semaines et toutes les 8 semaines. Proposition : -10% sur premier envoi abonnement + 2× points Tribe. Objectif à M+6 : 5% de la base clients en abonnement.</div></div>
+      </div>
+      <div class="audit-item">
+        <div class="ai-score"><div class="si-warn">!</div></div>
+        <div class="ai-body"><div class="ai-title">Coffrets &amp; Duos/Trios — bon levier AOV mais sous-structuré <span class="sbadge sb-warn" style="font-size:10px;margin-left:8px">À renforcer</span></div><div class="ai-desc">Les Duos et Trios à prix doux et le Coffret Découverte sont des entrées intelligentes dans la gamme mais leur mise en avant semble insuffisante (absents de la navigation principale et peu promus en paid).</div><div class="ai-rec">→ Créer une page de destination dédiée "Routines à prix doux" avec les Duos et Trios + le Coffret Découverte. Utiliser cette page comme URL de destination des campagnes META BOFU. Mesurer l'AOV des commandes issues de cette page vs commandes standard.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN D'ACTION -->
+<section class="sec" id="action">
+  <div class="sec-hd"><div class="sec-ico">🗺</div><h2 class="sec-title">Plan d'action priorisé</h2></div>
+
+  <div id="matrix" style="scroll-margin-top:24px;margin-bottom:28px">
+    <div class="sub-hd">Matrice priorisation — Impact × Effort</div>
+    <div class="matrix">
+      <div class="mat-cell mat-hh">
+        <div class="mat-label bon">🟢 Impact fort · Effort faible → Faire maintenant</div>
+        <ul class="mat-items">
+          <li>Corriger incohérence seuil 3x sans frais (80€ vs 150€)</li>
+          <li>Activer flow re-purchase Klaviyo sur les 3 best-sellers (J+45–60)</li>
+          <li>Ajouter badge Yuka 100/100 sur les PDPs concernées</li>
+          <li>Activer barre progression livraison gratuite dans le panier</li>
+          <li>Email J+14 demande d'avis avec incitation 250 pts Tribe</li>
+          <li>Insérer QR code Tribe dans packaging Nocibé</li>
+          <li>Mettre les logos presse en footer et PDPs</li>
+        </ul>
+      </div>
+      <div class="mat-cell mat-hl">
+        <div class="mat-label vert">🔵 Impact fort · Effort moyen → Planifier à 30–60j</div>
+        <ul class="mat-items">
+          <li>Activer l'abonnement récurrent Shopify (3 best-sellers)</li>
+          <li>Créer flow post-Diagnostic email (4 emails)</li>
+          <li>Lancer TikTok @oryzalabskincare (plan 8 semaines)</li>
+          <li>Upsell au panier / slide-in "Complétez votre rituel"</li>
+          <li>Optimiser pages Rituels pour le SEO (title, H1, FAQ)</li>
+          <li>Activer flow post-soin boutique dans Klaviyo</li>
+          <li>Créer campagne paid META test (500–1 000€/mois)</li>
+        </ul>
+      </div>
+      <div class="mat-cell mat-lh">
+        <div class="mat-label warn">🟡 Impact moyen · Effort moyen → Troisième vague</div>
+        <ul class="mat-items">
+          <li>Créer tiers de fidélité (Découverte / Membre / Rizothérapeute)</li>
+          <li>Intégrer UGC vidéo sur les PDPs best-sellers</li>
+          <li>Audit SEO Semrush (keyword gap vs Typology / Jowaé)</li>
+          <li>Créer bloc cross-sell "Ce produit fait partie du Rituel X"</li>
+          <li>Programme micro-influenceurs skincare (10–15 profils)</li>
+          <li>Bundle "Coffret + E-carte Spa" pour occasions cadeaux</li>
+        </ul>
+      </div>
+      <div class="mat-cell mat-ll">
+        <div class="mat-label muted">⚪ Impact long terme · Effort élevé → À planifier</div>
+        <ul class="mat-items">
+          <li>Approche distribution Sephora / Galeries Lafayette</li>
+          <li>Audit et refonte mobile UX (diagnostic, panier)</li>
+          <li>Maillage interne blog × PDPs × rituels (SEO)</li>
+          <li>Pop-up exit intent avec A/B test copy</li>
+          <li>Winback flow inactifs 90+ jours</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="roadmap" style="scroll-margin-top:24px;margin-bottom:28px">
+    <div class="sub-hd">Roadmap 90 jours</div>
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px">
+
+      <div class="road-item">
+        <div class="road-timing"><span class="rt-badge rt-crit">J1–7</span><div style="font-size:10px;color:var(--hint);margin-top:4px;text-align:center">Urgent</div></div>
+        <div class="road-body"><div class="rb-title">Corriger le seuil 3x sans frais — incohérence 80€ vs 150€</div><div class="rb-desc">Harmoniser toutes les mentions (homepage banner, PDPs, footer, FAQ). Décision commerciale à trancher : quel seuil réel ? Aligner toute la communication. Une incohérence de ce type génère des tickets SAV et brise la confiance au checkout.</div><div class="rb-kpi">→ Zéro mention contradictoire sur le site à J+7</div></div>
+      </div>
+
+      <div class="road-item">
+        <div class="road-timing"><span class="rt-badge rt-crit">J1–15</span><div style="font-size:10px;color:var(--hint);margin-top:4px;text-align:center">Sprint 1</div></div>
+        <div class="road-body"><div class="rb-title">Activer les flows Klaviyo prioritaires : post-achat + re-purchase</div><div class="rb-desc">Créer et activer le flow post-achat éducatif (J+2, J+7, J+14) et le flow re-purchase (J+45 après achat Peeling/Sérum Fondamental/Crème Essentielle). Ces deux flows ensemble représentent l'opportunité de CA la plus immédiate et la plus sous-exploitée.</div><div class="rb-kpi">→ KPI : taux d'ouverture post-achat &gt;35% · taux de clic re-purchase &gt;5%</div></div>
+      </div>
+
+      <div class="road-item">
+        <div class="road-timing"><span class="rt-badge rt-warn">J15–30</span><div style="font-size:10px;color:var(--hint);margin-top:4px;text-align:center">Sprint 2</div></div>
+        <div class="road-body"><div class="rb-title">Lancer l'abonnement récurrent sur les 3 best-sellers</div><div class="rb-desc">Activer Shopify Subscriptions (ou Seal Subscriptions) sur Crème Essentielle, Peeling Perfecteur et Sérum Fondamental. Fréquences : 6 semaines et 8 semaines. Proposition : -10% sur première livraison + points Tribe doublés. Ajouter l'option sur les PDPs (toggle Achat unique / Abonnement).</div><div class="rb-kpi">→ KPI : 5% de la base clients en abonnement à M+6</div></div>
+      </div>
+
+      <div class="road-item">
+        <div class="road-timing"><span class="rt-badge rt-warn">J15–30</span><div style="font-size:10px;color:var(--hint);margin-top:4px;text-align:center">Sprint 2</div></div>
+        <div class="road-body"><div class="rb-title">Ajouter badge Yuka 100/100 + upsell rituel sur les PDPs</div><div class="rb-desc">Badge Yuka visible au-dessus du prix + bloc "Ce produit fait partie du Rituel [X]" avec les 2 produits complémentaires. Ces deux modifications UX ne nécessitent pas de dev lourd (thème Shopify).</div><div class="rb-kpi">→ KPI : AOV en hausse de 10–20% sur les pages modifiées vs pages non modifiées (A/B test)</div></div>
+      </div>
+
+      <div class="road-item">
+        <div class="road-timing"><span class="rt-badge rt-muted">J30–60</span><div style="font-size:10px;color:var(--hint);margin-top:4px;text-align:center">Sprint 3</div></div>
+        <div class="road-body"><div class="rb-title">Lancer TikTok + créatifs META test</div><div class="rb-desc">TikTok : ouvrir le compte, publier 3×/semaine pendant 8 semaines. Contenu : semaines 1–2 histoire Comporta, semaines 3–4 pédagogie actifs riz, semaines 5–8 routines et UGC. META : lancer campagne test 500€/mois avec 2 créatifs TOFU (Marianne + B-roll Comporta) sur 2 audiences (intérêts + Lookalike email).</div><div class="rb-kpi">→ KPI TikTok : 1 000 abonnés à J+60 · KPI META : ROAS &gt;2,5 pour BOFU</div></div>
+      </div>
+
+      <div class="road-item">
+        <div class="road-timing"><span class="rt-badge rt-muted">J30–60</span><div style="font-size:10px;color:var(--hint);margin-top:4px;text-align:center">Sprint 3</div></div>
+        <div class="road-body"><div class="rb-title">Configurer flow post-Diagnostic + flow post-soin boutique</div><div class="rb-desc">Flow Diagnostic : 4 emails personnalisés selon le type de peau diagnostiqué → recommandation rituel → offre premier achat. Flow boutique : capture email RDV Spa → tag CRM → 3 emails post-soin → invitation Tribe + 500 pts.</div><div class="rb-kpi">→ KPI Diagnostic : CVR email → achat &gt;8% · KPI boutique : 60% des clients spa entrés dans CRM</div></div>
+      </div>
+
+      <div class="road-item" style="border-bottom:none;padding-bottom:0">
+        <div class="road-timing"><span class="rt-badge rt-muted">J60–90</span><div style="font-size:10px;color:var(--hint);margin-top:4px;text-align:center">Sprint 4</div></div>
+        <div class="road-body"><div class="rb-title">Créer les tiers Oryza Tribe + optimiser les pages Rituels SEO</div><div class="rb-desc">Tiers Tribe : Découverte / Membre Oryza / Rizothérapeute avec bénéfices exclusifs par niveau. SEO : optimiser les 6 pages Rituels (title, H1, FAQ rich snippets, 600 mots minimum, maillage interne). Objectif : apparaître en top 10 sur "routine soin [préoccupation] naturelle" à M+3 après optimisation.</div><div class="rb-kpi">→ KPI Tribe : taux de rétention à 90j +10pp · KPI SEO : positions gagnées sur 5 mots-clés cibles</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="kpis" style="scroll-margin-top:24px;margin-bottom:28px">
+    <div class="sub-hd">KPIs à suivre — tableau de bord mensuel</div>
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-s">
+        <div class="kv">CVR</div>
+        <span class="kv-target">Cible : 2,5–3,5 %</span>
+        <div class="kl">Taux de conversion site. Benchmark DTC skincare premium France.</div>
+      </div>
+      <div class="kpi-card kpi-s">
+        <div class="kv">AOV</div>
+        <span class="kv-target">Cible : 75–95 €</span>
+        <div class="kl">Panier moyen. Activer upsell rituel et abonnement pour progresser.</div>
+      </div>
+      <div class="kpi-card kpi-w">
+        <div class="kv">LTV-12</div>
+        <span class="kv-target">Cible : 180–250 €</span>
+        <div class="kl">Valeur client sur 12 mois. Pivot central pour mesurer la fidélisation.</div>
+      </div>
+      <div class="kpi-card kpi-w">
+        <div class="kv">Repeat</div>
+        <span class="kv-target">Cible : 30–40 %</span>
+        <div class="kl">Taux de rachat à 90 jours. Principal indicateur de fidélisation produit.</div>
+      </div>
+      <div class="kpi-card kpi-c">
+        <div class="kv">CAC</div>
+        <span class="kv-target">Cible : &lt; 35 €</span>
+        <div class="kl">Coût d'acquisition client. À piloter une fois le paid structuré.</div>
+      </div>
+      <div class="kpi-card kpi-c">
+        <div class="kv">Open rate</div>
+        <span class="kv-target">Cible : 35–45 %</span>
+        <div class="kl">Taux d'ouverture email. Benchmark Klaviyo beauté premium France.</div>
+      </div>
+      <div class="kpi-card kpi-s">
+        <div class="kv">Abonnés</div>
+        <span class="kv-target">Cible : 50K IG</span>
+        <div class="kl">Instagram @oryzalabskincare. Seuil pour Lookalike audiences META de qualité.</div>
+      </div>
+      <div class="kpi-card kpi-w">
+        <div class="kv">Tribe</div>
+        <span class="kv-target">Cible : 5 % subs</span>
+        <div class="kl">% de la base clients en abonnement récurrent à M+6 post-lancement.</div>
+      </div>
+    </div>
+
+    <div class="cal cal-brun" style="margin-top:8px"><strong>Dashboard recommandé :</strong> Créer un tableau de bord mensuel dans Shopify Analytics + Klaviyo Reports + META Ads Manager. Revue mensuelle avec l'équipe sur ces 8 métriques. Décision : si le Repeat rate reste en-dessous de 25% à M+3, prioriser les flows email re-purchase et l'abonnement avant tout investissement paid supplémentaire.</div>
+  </div>
+</section>
+
+</main>
+</div>
+</body>
+</html>
